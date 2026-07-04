@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#ECE1CC;font-family:'Space Grotesk','Sarabun',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .wk-scroll::-webkit-scrollbar{width:0;height:0}
+  @keyframes wkFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes wkToast{0%{opacity:0;transform:translate(-50%,14px)}100%{opacity:1;transform:translate(-50%,0)}}
+  @keyframes wkSpin{to{transform:rotate(360deg)}}
+  @media (max-width:919px){.wk-aside{display:none!important}}
+  .wk-root{min-height:100vh;padding:44px 24px;background:#ECE1CC}
+  .wk-root.frame{min-height:0;padding:0;background:transparent}
+</style>
+</helmet>
+<div class="wk-root {{ rootMod }}" style="display:flex;align-items:center;justify-content:center;gap:54px">
+
+  <aside class="wk-aside" style="width:312px;flex:none;flex-direction:column;gap:22px;display:{{ asideDisplay }}">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:46px;height:46px;border-radius:14px;background:#C85333;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px rgba(62,157,92,.7)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M5 2v20"/><path d="M17 2v20"/><path d="M17 12c2.2 0 4-1.8 4-4 0-3-1.8-6-4-6"/></svg>
+      </div>
+      <div>
+        <div style="font:800 22px/1 Space Grotesk;color:#26564C">{{ d.brand }}</div>
+        <div style="font-size:12.5px;color:#7C7560;line-height:1.7;margin-top:3px">{{ d.tagline }}</div>
+      </div>
+    </div>
+
+    <div style="background:#FFFEFB;border:1px solid #E4D6BB;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
+      <sc-for list="{{ features }}" as="f" hint-placeholder-count="3">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:34px;height:34px;flex:none;border-radius:10px;background:#F6E1D5;display:flex;align-items:center;justify-content:center;color:#C85333" dangerouslySetInnerHTML="{{ f.icon }}"></div>
+          <div>
+            <div style="font-weight:700;font-size:13.5px;color:#2C2A24;line-height:1.5">{{ f.title }}</div>
+            <div style="font-size:12px;color:#8A8470;line-height:1.7;margin-top:2px">{{ f.desc }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:#8A8470">
+      <span style="font:700 11px Space Grotesk;background:#26564C;color:#fff;padding:4px 9px;border-radius:7px;letter-spacing:.03em">{{ weekId }}</span>
+      <span>{{ d.updated }}</span>
+    </div>
+    <div style="font-size:11.5px;color:#9A9078;line-height:1.7">{{ d.desktop_note }}</div>
+  </aside>
+
+  <div style="width:390px;height:812px;background:#FFFEFB;border-radius:42px;overflow:hidden;display:flex;flex-direction:column;position:relative;flex:none;box-shadow:0 36px 80px -26px rgba(70,46,16,.5),0 0 0 10px #FFFFFF,0 0 0 11px #E0D0B2">
+
+    <header style="padding:16px 17px 13px;display:flex;align-items:center;justify-content:space-between;background:#FFFEFB;border-bottom:1px solid #ECE0CB;flex:none;z-index:3">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:34px;height:34px;border-radius:11px;background:#C85333;display:flex;align-items:center;justify-content:center">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M5 2v20"/><path d="M17 2v20"/><path d="M17 12c2.2 0 4-1.8 4-4 0-3-1.8-6-4-6"/></svg>
+        </div>
+        <div>
+          <div style="font:800 15.5px/1 Space Grotesk;color:#26564C">{{ d.brand }}</div>
+          <div style="font-size:10.5px;color:#9A9078;margin-top:2px">{{ weekId }}</div>
+        </div>
+      </div>
+      <div style="display:flex;background:#F1EADB;border-radius:10px;padding:3px;gap:2px">
+        <button onClick="{{ setTh }}" style="border:none;cursor:pointer;font:700 12px Space Grotesk;padding:5px 10px;border-radius:8px;background:{{ thBg }};color:{{ thColor }}">TH</button>
+        <button onClick="{{ setEn }}" style="border:none;cursor:pointer;font:700 12px Space Grotesk;padding:5px 10px;border-radius:8px;background:{{ enBg }};color:{{ enColor }}">EN</button>
+      </div>
+    </header>
+
+    <div style="flex:none;display:flex;gap:7px;padding:11px 14px;background:#FFFEFB;border-bottom:1px solid #ECE0CB;z-index:3">
+      <button onClick="{{ goHome }}" style="flex:1;cursor:pointer;border:1px solid {{ navHomeBd }};background:{{ navHomeBg }};color:{{ navHomeColor }};display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 0;border-radius:11px;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:12px">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>{{ d.nav_home }}
+      </button>
+      <button onClick="{{ goMenu }}" style="flex:1;cursor:pointer;border:1px solid {{ navMenuBd }};background:{{ navMenuBg }};color:{{ navMenuColor }};display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 0;border-radius:11px;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:12px">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>{{ d.nav_menu }}
+      </button>
+      <button onClick="{{ goShop }}" style="flex:1;cursor:pointer;border:1px solid {{ navShopBd }};background:{{ navShopBg }};color:{{ navShopColor }};display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 0;border-radius:11px;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:12px">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L20.5 11"/><path d="M9 15h6"/></svg>{{ d.nav_shop }}
+      </button>
+    </div>
+
+    <main class="wk-scroll" style="flex:1;overflow-y:auto;overflow-x:hidden;position:relative">
+
+      <!-- ============ HOME ============ -->
+      <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+        <div style="animation:wkFade .28s ease;padding:18px 16px 26px;display:flex;flex-direction:column;gap:14px">
+          <div>
+            <div style="font:700 11px Space Grotesk;color:#B08A3C;letter-spacing:.07em;text-transform:uppercase">{{ d.week_label }}</div>
+            <div style="font-weight:800;font-size:20px;color:#2C2A24;line-height:1.5;margin-top:3px">{{ d.range }}</div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #EFE3CD;border-radius:20px;padding:17px;box-shadow:0 10px 26px -18px rgba(70,50,20,.45)">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
+              <div>
+                <div style="font-size:12px;color:#8A8470;line-height:1.6">{{ d.progress_label }}</div>
+                <div style="font:800 26px/1 Space Grotesk;color:#26564C;margin-top:4px">{{ plannedCount }}<span style="font-size:15px;color:#A9A28C;font-weight:700"> / {{ totalSlots }} {{ d.meals_unit }}</span></div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:12px;color:#8A8470;line-height:1.6">{{ d.budget_label }}</div>
+                <div style="font:800 22px/1 Space Grotesk;color:#1F8A6D;margin-top:4px">{{ budgetLabel }}</div>
+              </div>
+            </div>
+            <div style="height:9px;background:#EEE6D6;border-radius:99px;overflow:hidden">
+              <div style="height:100%;border-radius:99px;background:#C85333;width:{{ weekPct }}%;transition:width .4s ease"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:7px;margin-top:13px;padding:9px 11px;border-radius:12px;background:{{ repeatBg }}">
+              <span style="color:{{ repeatColor }}" dangerouslySetInnerHTML="{{ repeatIcon }}"></span>
+              <span style="font-size:12.5px;color:{{ repeatColor }};line-height:1.6;font-weight:600">{{ repeatText }}</span>
+            </div>
+            <div style="display:flex;gap:9px;margin-top:14px">
+              <button onClick="{{ goMenu }}" style="flex:1;border:none;cursor:pointer;background:#C85333;color:#fff;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13.5px;padding:12px;border-radius:13px">{{ d.cta_plan }}</button>
+              <button onClick="{{ goShop }}" style="flex:none;cursor:pointer;background:#F1EADB;color:#6B6048;border:none;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13.5px;padding:12px 15px;border-radius:13px;display:flex;align-items:center;gap:6px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L20.5 11"/><path d="M9 15h6"/></svg>{{ d.cta_shop }}</button>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #EFE3CD;border-radius:18px;padding:16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="color:#1F8A6D" dangerouslySetInnerHTML="{{ icSun }}"></span>
+                <span style="font-weight:800;font-size:14.5px;color:#2C2A24">{{ d.today_label }}</span>
+              </div>
+              <span style="font-size:11.5px;color:#9A9078;background:#F4ECDD;padding:4px 9px;border-radius:8px">{{ todayDateLabel }}</span>
+            </div>
+            <sc-if value="{{ todayHasAny }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <sc-for list="{{ todayMeals }}" as="m" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#FBF6EC">
+                    <span style="font:700 10.5px Space Grotesk;color:#C85333;background:#F6E1D5;padding:4px 8px;border-radius:7px;flex:none">{{ m.label }}</span>
+                    <span style="font-size:13.5px;color:#2C2A24;font-weight:600;line-height:1.6;flex:1">{{ m.name }}</span>
+                    <span style="font-size:12px;color:#1F8A6D;font-weight:700;flex:none">{{ m.cost }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ todayEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="text-align:center;padding:6px 0 4px">
+                <div style="font-size:13px;color:#9A9078;line-height:1.8">{{ d.today_none }}</div>
+                <button onClick="{{ goMenu }}" style="margin-top:10px;border:none;cursor:pointer;background:#F6E1D5;color:#A63E1E;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13px;padding:9px 16px;border-radius:11px">{{ d.today_plan_btn }}</button>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="background:#26564C;border-radius:18px;padding:16px;color:#fff">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:7px">
+              <span dangerouslySetInnerHTML="{{ icChat }}"></span>
+              <span style="font-weight:800;font-size:14.5px">{{ d.line_title }}</span>
+            </div>
+            <div style="font-size:12.5px;color:#C4DBC9;line-height:1.85">{{ d.line_desc }}</div>
+            <button onClick="{{ lineConnect }}" style="margin-top:13px;width:100%;border:none;cursor:pointer;background:#fff;color:#26564C;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13.5px;padding:11px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px">
+              <sc-if value="{{ lineBusy }}" hint-placeholder-val="{{ false }}"><span style="width:15px;height:15px;border:2px solid #26564C;border-top-color:transparent;border-radius:99px;display:inline-block;animation:wkSpin .7s linear infinite"></span></sc-if>
+              {{ lineBtnLabel }}
+            </button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ MENU CALENDAR ============ -->
+      <sc-if value="{{ isMenu }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:wkFade .28s ease;padding:18px 16px 26px">
+          <div style="margin-bottom:14px">
+            <div style="font-weight:800;font-size:19px;color:#2C2A24;line-height:1.5">{{ d.menu_title }}</div>
+            <div style="font-size:12.5px;color:#8A8470;line-height:1.8;margin-top:2px">{{ d.menu_sub }}</div>
+          </div>
+          <div style="display:flex;gap:9px;margin-bottom:16px">
+            <button onClick="{{ randomFill }}" style="flex:1;border:none;cursor:pointer;background:#C85333;color:#fff;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13px;padding:11px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>{{ d.btn_random }}</button>
+            <button onClick="{{ clearWeek }}" style="flex:none;cursor:pointer;background:#F4ECDD;color:#9A6B4A;border:none;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13px;padding:11px 14px;border-radius:12px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>{{ d.btn_clear }}</button>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <sc-for list="{{ days }}" as="day" hint-placeholder-count="7">
+              <div style="background:#fff;border:1px solid {{ day.border }};border-radius:16px;padding:13px 14px;box-shadow:0 6px 16px -14px rgba(70,50,20,.5)">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+                  <span style="font-weight:800;font-size:14px;color:#2C2A24">{{ day.label }}</span>
+                  <span style="font-size:11.5px;color:#9A9078">{{ day.date }}</span>
+                  <sc-if value="{{ day.isToday }}" hint-placeholder-val="{{ false }}"><span style="font:700 10px Space Grotesk;background:#1F8A6D;color:#fff;padding:3px 8px;border-radius:7px;margin-left:auto">{{ d.today_tag }}</span></sc-if>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:7px">
+                  <sc-for list="{{ day.slots }}" as="slot" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:center;gap:9px">
+                      <span style="font:700 10.5px Space Grotesk;color:{{ slot.tagColor }};background:{{ slot.tagBg }};padding:5px 8px;border-radius:7px;flex:none;width:54px;text-align:center">{{ slot.mealLabel }}</span>
+                      <sc-if value="{{ slot.has }}" hint-placeholder-val="{{ true }}">
+                        <div onClick="{{ slot.open }}" style="cursor:pointer;flex:1;display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;background:#FBF6EC">
+                          <span style="font-size:13px;color:#2C2A24;font-weight:600;line-height:1.6;flex:1">{{ slot.dishName }}</span>
+                          <sc-if value="{{ slot.repeat }}" hint-placeholder-val="{{ false }}"><span style="color:#C98A2E" dangerouslySetInnerHTML="{{ icRepeat }}"></span></sc-if>
+                          <span style="font-size:12px;color:#1F8A6D;font-weight:700">{{ slot.cost }}</span>
+                          <button onClick="{{ slot.clear }}" style="border:none;cursor:pointer;background:none;color:#B6AE98;padding:2px;display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ slot.empty }}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{ slot.open }}" style="flex:1;cursor:pointer;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:11px;background:none;border:1.5px dashed #D8CBAE;color:#A09470;font-family:'Space Grotesk','Sarabun';font-weight:600;font-size:12.5px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>{{ d.slot_empty }}</button>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ SELECT ============ -->
+      <sc-if value="{{ isSelect }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:wkFade .28s ease;padding:14px 16px 26px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:13px">
+            <button onClick="{{ goMenu }}" style="border:none;cursor:pointer;background:#F1EADB;color:#6B6048;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <div>
+              <div style="font-weight:800;font-size:16px;color:#2C2A24;line-height:1.4">{{ d.select_title }}</div>
+              <div style="font-size:11.5px;color:#8A8470;line-height:1.6;margin-top:1px">{{ slotLabel }}</div>
+            </div>
+          </div>
+
+          <div style="position:relative;margin-bottom:12px">
+            <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#A9A28C" dangerouslySetInnerHTML="{{ icSearch }}"></span>
+            <input value="{{ search }}" onInput="{{ setSearch }}" placeholder="{{ d.search_ph }}" style="width:100%;border:1px solid #E4D6BB;background:#fff;border-radius:13px;padding:11px 12px 11px 38px;font-family:'Space Grotesk','Sarabun';font-size:13.5px;color:#2C2A24;outline:none"/>
+          </div>
+
+          <div style="display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:13px" class="wk-scroll">
+            <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+              <button onClick="{{ c.onClick }}" style="flex:none;cursor:pointer;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.color }};font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:10px">{{ c.label }}</button>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ anyRepeatRisk }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FBF1DD;margin-bottom:12px">
+              <span style="color:#C98A2E;flex:none;margin-top:1px" dangerouslySetInnerHTML="{{ icRepeat }}"></span>
+              <span style="font-size:12px;color:#9A6B2E;line-height:1.75">{{ d.repeat_warn }}</span>
+            </div>
+          </sc-if>
+
+          <div style="font-size:12px;color:#9A9078;margin-bottom:10px">{{ selectCountLabel }}</div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ selectList }}" as="dish" hint-placeholder-count="6">
+              <div style="display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #EFE3CD;border-radius:15px;padding:10px;box-shadow:0 6px 16px -15px rgba(70,50,20,.5)">
+                <div style="width:58px;height:58px;border-radius:12px;flex:none;background:{{ dish.tintBg }};display:flex;align-items:center;justify-content:center;color:{{ dish.tintFg }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M5 2v20"/><path d="M17 2v20"/><path d="M17 12c2.2 0 4-1.8 4-4 0-3-1.8-6-4-6"/></svg></div>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <span style="font-weight:700;font-size:14px;color:#2C2A24;line-height:1.5">{{ dish.name }}</span>
+                    <sc-if value="{{ dish.used }}" hint-placeholder-val="{{ false }}"><span style="font:700 9.5px Space Grotesk;background:#FBE7CF;color:#C07A2A;padding:2px 6px;border-radius:6px;flex:none">{{ d.used_tag }}</span></sc-if>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;margin-top:5px;font-size:11.5px;color:#9A9078">
+                    <span>{{ dish.catLabel }}</span>
+                    <span style="display:flex;align-items:center;gap:3px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ dish.timeLabel }}</span>
+                    <span style="color:#1F8A6D;font-weight:700">{{ dish.cost }}</span>
+                  </div>
+                </div>
+                <button onClick="{{ dish.assign }}" style="flex:none;border:none;cursor:pointer;background:#F6E1D5;color:#A63E1E;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:12.5px;padding:9px 13px;border-radius:11px">{{ d.pick_btn }}</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ SHOPPING ============ -->
+      <sc-if value="{{ isShop }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:wkFade .28s ease;padding:18px 16px 26px">
+          <sc-if value="{{ shopHas }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-bottom:14px">
+              <div style="font-weight:800;font-size:19px;color:#2C2A24;line-height:1.5">{{ d.shop_title }}</div>
+              <div style="font-size:12.5px;color:#8A8470;line-height:1.8;margin-top:2px">{{ d.shop_sub }}</div>
+            </div>
+
+            <div style="background:#26564C;border-radius:18px;padding:16px;color:#fff;margin-bottom:16px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end">
+                <div>
+                  <div style="font-size:12px;color:#AFC9B5;line-height:1.6">{{ d.shop_total }}</div>
+                  <div style="font:800 28px/1 Space Grotesk;margin-top:5px">{{ shopTotalLabel }}</div>
+                </div>
+                <div style="text-align:right;font-size:12px;color:#AFC9B5;line-height:1.9">{{ shopItemsLabel }}<br>{{ shopFromLabel }}</div>
+              </div>
+              <div style="height:8px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:14px">
+                <div style="height:100%;border-radius:99px;background:#6DBBA6;width:{{ shopPct }}%;transition:width .3s ease"></div>
+              </div>
+              <div style="font-size:11.5px;color:#C4DBC9;margin-top:8px">{{ shopCheckedLabel }}</div>
+              <button onClick="{{ exportList }}" style="margin-top:13px;width:100%;border:none;cursor:pointer;background:#fff;color:#26564C;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13.5px;padding:11px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>{{ d.export_btn }}</button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <sc-for list="{{ shoppingGroups }}" as="g" hint-placeholder-count="4">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+                    <span style="color:#C85333" dangerouslySetInnerHTML="{{ g.icon }}"></span>
+                    <span style="font-weight:800;font-size:13.5px;color:#2C2A24">{{ g.label }}</span>
+                    <span style="font-size:11.5px;color:#A9A28C">{{ g.countLabel }}</span>
+                  </div>
+                  <div style="background:#fff;border:1px solid #EFE3CD;border-radius:15px;overflow:hidden">
+                    <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+                      <div onClick="{{ it.toggle }}" style="cursor:pointer;display:flex;align-items:center;gap:11px;padding:11px 13px;border-top:1px solid {{ it.sep }}">
+                        <span style="width:22px;height:22px;flex:none;border-radius:7px;border:2px solid {{ it.boxBorder }};background:{{ it.boxBg }};display:flex;align-items:center;justify-content:center;color:#fff"><sc-if value="{{ it.checked }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></sc-if></span>
+                        <div style="flex:1;min-width:0">
+                          <div style="font-size:13.5px;font-weight:600;color:{{ it.nameColor }};text-decoration:{{ it.deco }};line-height:1.55">{{ it.name }}</div>
+                          <div style="font-size:11px;color:#A9A28C;margin-top:2px">{{ it.usedInLabel }}</div>
+                        </div>
+                        <div style="text-align:right;flex:none">
+                          <div style="font-size:12.5px;font-weight:700;color:#2C2A24">{{ it.qtyLabel }}</div>
+                          <div style="font-size:11.5px;color:#1F8A6D;font-weight:700;margin-top:2px">{{ it.price }}</div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ shopEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:54px 18px 30px">
+              <div style="width:84px;height:84px;border-radius:24px;background:#F1EADB;display:flex;align-items:center;justify-content:center;color:#C4B488;margin-bottom:18px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L20.5 11"/><path d="M9 15h6"/></svg></div>
+              <div style="font-weight:800;font-size:17px;color:#2C2A24;line-height:1.5">{{ d.empty_title }}</div>
+              <div style="font-size:13px;color:#8A8470;line-height:1.85;margin-top:8px;max-width:250px">{{ d.empty_desc }}</div>
+              <button onClick="{{ goMenu }}" style="margin-top:18px;border:none;cursor:pointer;background:#C85333;color:#fff;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13.5px;padding:12px 22px;border-radius:13px">{{ d.empty_cta }}</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ============ ERROR ============ -->
+      <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:wkFade .28s ease;padding:40px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;justify-content:center">
+          <div style="width:96px;height:96px;border-radius:28px;background:#FBE7DA;display:flex;align-items:center;justify-content:center;color:#D9692F;margin-bottom:22px"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+          <div style="font-weight:800;font-size:19px;color:#2C2A24;line-height:1.5">{{ d.err_title }}</div>
+          <div style="font-size:13px;color:#8A8470;line-height:1.85;margin-top:10px;max-width:270px">{{ d.err_desc }}</div>
+          <span style="margin-top:14px;font:700 11px Space Grotesk;background:#F4ECDD;color:#9A6B4A;padding:5px 11px;border-radius:8px;letter-spacing:.03em">{{ d.err_code }}</span>
+          <div style="display:flex;gap:10px;margin-top:24px;width:100%;max-width:280px">
+            <button onClick="{{ retryLine }}" style="flex:1;border:none;cursor:pointer;background:#C85333;color:#fff;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13.5px;padding:12px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:7px"><sc-if value="{{ lineBusy }}" hint-placeholder-val="{{ false }}"><span style="width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:99px;display:inline-block;animation:wkSpin .7s linear infinite"></span></sc-if>{{ d.err_retry }}</button>
+            <button onClick="{{ goHome }}" style="flex:1;cursor:pointer;background:#F1EADB;color:#6B6048;border:none;font-family:'Space Grotesk','Sarabun';font-weight:700;font-size:13.5px;padding:12px;border-radius:13px">{{ d.err_back }}</button>
+          </div>
+        </div>
+      </sc-if>
+
+    </main>
+
+    <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;bottom:84px;left:50%;animation:wkToast .25s ease;background:#2C2A24;color:#fff;font-size:12.5px;font-weight:600;padding:11px 18px;border-radius:13px;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);max-width:300px;text-align:center;line-height:1.6;z-index:6">{{ toast }}</div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:820,&quot;height&quot;:900},&quot;householdSize&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:4,&quot;min&quot;:1,&quot;max&quot;:8,&quot;unit&quot;:&quot;คน&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;การวางแผน&quot;},&quot;planMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;both&quot;,&quot;dinner&quot;],&quot;default&quot;:&quot;both&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;การวางแผน&quot;}}">
+class Component extends DCLogic {
+  state = { lang:'th', screen:'home', plan:null, checked:{}, selecting:null, search:'', cat:'all', toast:'', lineStatus:'idle' };
+
+  NAMES = {
+    porkMince:{th:'หมูสับ',en:'Pork mince',cat:'meat'},
+    chicken:{th:'น่องไก่',en:'Chicken legs',cat:'meat'},
+    chickenBreast:{th:'อกไก่',en:'Chicken breast',cat:'meat'},
+    slicedPork:{th:'หมูสไลซ์',en:'Sliced pork',cat:'meat'},
+    shrimp:{th:'กุ้งสด',en:'Fresh shrimp',cat:'meat'},
+    egg:{th:'ไข่ไก่',en:'Eggs',cat:'egg'},
+    eggTofu:{th:'เต้าหู้ไข่',en:'Egg tofu',cat:'egg'},
+    holyBasil:{th:'ใบกะเพรา',en:'Holy basil',cat:'veg'},
+    sweetBasil:{th:'ใบโหระพา',en:'Sweet basil',cat:'veg'},
+    chiliGarlic:{th:'พริก-กระเทียม',en:'Chili & garlic',cat:'veg'},
+    eggplant:{th:'มะเขือเปราะ',en:'Thai eggplant',cat:'veg'},
+    tomYumHerbs:{th:'เครื่องต้มยำ',en:'Tom yum herb set',cat:'veg'},
+    strawMushroom:{th:'เห็ดฟาง',en:'Straw mushroom',cat:'veg'},
+    lime:{th:'มะนาว',en:'Lime',cat:'veg'},
+    morningGlory:{th:'ผักบุ้ง',en:'Morning glory',cat:'veg'},
+    springOnion:{th:'ต้นหอม',en:'Spring onion',cat:'veg'},
+    napaCabbage:{th:'ผักกาดขาว',en:'Napa cabbage',cat:'veg'},
+    herbs:{th:'ต้นหอม-รากผักชี',en:'Coriander root & onion',cat:'veg'},
+    onion:{th:'หอมใหญ่',en:'Onion',cat:'veg'},
+    shallot:{th:'หอมแดง',en:'Shallot',cat:'veg'},
+    limeMint:{th:'มะนาว-สะระแหน่',en:'Lime & mint',cat:'veg'},
+    papaya:{th:'มะละกอ',en:'Green papaya',cat:'veg'},
+    tomato:{th:'มะเขือเทศ',en:'Tomato',cat:'veg'},
+    longBean:{th:'ถั่วฝักยาว',en:'Long bean',cat:'veg'},
+    limeFish:{th:'มะนาว-น้ำปลา',en:'Lime & fish sauce',cat:'veg'},
+    galangalHerbs:{th:'เครื่องต้มข่า',en:'Galangal herb set',cat:'veg'},
+    mushroom:{th:'เห็ดนางฟ้า',en:'Oyster mushroom',cat:'veg'},
+    kale:{th:'คะน้า',en:'Chinese kale',cat:'veg'},
+    celeryShallot:{th:'ขึ้นฉ่าย-หอมแดง',en:'Celery & shallot',cat:'veg'},
+    limeChili:{th:'มะนาว-พริก',en:'Lime & chili',cat:'veg'},
+    seasoning:{th:'ซอสปรุงรส',en:'Seasoning sauce',cat:'pantry'},
+    greenPaste:{th:'พริกแกงเขียวหวาน',en:'Green curry paste',cat:'pantry'},
+    coconut:{th:'กะทิ',en:'Coconut milk',cat:'pantry'},
+    chiliPaste:{th:'น้ำพริกเผา',en:'Roasted chili paste',cat:'pantry'},
+    soybeanPaste:{th:'เต้าเจี้ยว',en:'Soybean paste',cat:'pantry'},
+    oil:{th:'น้ำมันพืช',en:'Vegetable oil',cat:'pantry'},
+    fishSauce:{th:'น้ำปลา',en:'Fish sauce',cat:'pantry'},
+    soySauce:{th:'ซีอิ๊วขาว',en:'Soy sauce',cat:'pantry'},
+    cookedRice:{th:'ข้าวสวย',en:'Cooked rice',cat:'pantry'},
+    roastedRice:{th:'ข้าวคั่ว',en:'Roasted rice',cat:'pantry'},
+    chiliFlakes:{th:'พริกป่น',en:'Chili flakes',cat:'pantry'},
+    peanutShrimp:{th:'ถั่วลิสง-กุ้งแห้ง',en:'Peanut & dried shrimp',cat:'pantry'},
+    riceNoodle:{th:'เส้นใหญ่',en:'Wide rice noodle',cat:'pantry'},
+    darkSoy:{th:'ซีอิ๊วดำ',en:'Dark soy sauce',cat:'pantry'},
+    glassNoodle:{th:'วุ้นเส้น',en:'Glass noodle',cat:'pantry'}
+  };
+
+  DISHES = [
+    {id:1,th:'ผัดกะเพราหมูสับ',en:'Holy Basil Pork',cat:'stir',time:15,ing:[['porkMince',300,'g',60],['holyBasil',1,'bunch',10],['chiliGarlic',1,'set',12],['egg',1,'eggs',6],['seasoning',2,'tbsp',8]]},
+    {id:2,th:'แกงเขียวหวานไก่',en:'Green Curry Chicken',cat:'curry',time:30,ing:[['chicken',400,'g',72],['greenPaste',1,'pack',20],['coconut',250,'ml',25],['eggplant',6,'pcs',12],['sweetBasil',1,'bunch',10]]},
+    {id:3,th:'ต้มยำกุ้ง',en:'Tom Yum Goong',cat:'curry',time:25,ing:[['shrimp',300,'g',120],['tomYumHerbs',1,'set',20],['strawMushroom',100,'g',15],['chiliPaste',2,'tbsp',12],['lime',3,'pcs',12]]},
+    {id:4,th:'ผัดผักบุ้งไฟแดง',en:'Stir-fried Morning Glory',cat:'stir',time:10,ing:[['morningGlory',1,'bunch',15],['chiliGarlic',1,'set',10],['soybeanPaste',1,'tbsp',8],['oil',2,'tbsp',6]]},
+    {id:5,th:'ไข่เจียวหมูสับ',en:'Pork Omelette',cat:'quick',time:10,ing:[['egg',3,'eggs',18],['porkMince',100,'g',22],['springOnion',1,'bunch',7],['fishSauce',1,'tbsp',5]]},
+    {id:6,th:'แกงจืดเต้าหู้หมูสับ',en:'Tofu & Pork Soup',cat:'curry',time:20,ing:[['eggTofu',1,'tube',12],['porkMince',150,'g',32],['napaCabbage',1,'head',15],['herbs',1,'set',8],['soySauce',1,'tbsp',5]]},
+    {id:7,th:'ข้าวผัดกุ้ง',en:'Shrimp Fried Rice',cat:'stir',time:15,ing:[['shrimp',150,'g',60],['egg',2,'eggs',12],['onion',1,'head',8],['cookedRice',2,'bowl',10],['soySauce',1,'tbsp',5]]},
+    {id:8,th:'ลาบหมู',en:'Spicy Pork Salad',cat:'salad',time:20,ing:[['porkMince',300,'g',60],['roastedRice',2,'tbsp',5],['chiliFlakes',1,'tbsp',5],['shallot',5,'pcs',8],['limeMint',1,'set',14]]},
+    {id:9,th:'ส้มตำไทย',en:'Papaya Salad',cat:'salad',time:15,ing:[['papaya',1,'pcs',20],['tomato',5,'pcs',8],['longBean',1,'bunch',10],['peanutShrimp',1,'set',14],['limeFish',1,'set',8]]},
+    {id:10,th:'ต้มข่าไก่',en:'Chicken Galangal Soup',cat:'curry',time:25,ing:[['chickenBreast',300,'g',50],['coconut',250,'ml',25],['galangalHerbs',1,'set',20],['mushroom',100,'g',15]]},
+    {id:11,th:'ผัดซีอิ๊วหมู',en:'Pad See Ew',cat:'stir',time:15,ing:[['riceNoodle',200,'g',20],['slicedPork',150,'g',32],['kale',1,'bunch',12],['egg',1,'eggs',6],['darkSoy',1,'tbsp',4]]},
+    {id:12,th:'ยำวุ้นเส้น',en:'Glass Noodle Salad',cat:'salad',time:20,ing:[['glassNoodle',100,'g',15],['porkMince',100,'g',22],['shrimp',100,'g',40],['celeryShallot',1,'set',12],['limeChili',1,'set',8]]}
+  ];
+
+  DAYS = [
+    {k:'mon',th:'จันทร์',en:'Mon',dth:'29 มิ.ย.',den:'Jun 29'},
+    {k:'tue',th:'อังคาร',en:'Tue',dth:'30 มิ.ย.',den:'Jun 30'},
+    {k:'wed',th:'พุธ',en:'Wed',dth:'1 ก.ค.',den:'Jul 1'},
+    {k:'thu',th:'พฤหัสบดี',en:'Thu',dth:'2 ก.ค.',den:'Jul 2'},
+    {k:'fri',th:'ศุกร์',en:'Fri',dth:'3 ก.ค.',den:'Jul 3'},
+    {k:'sat',th:'เสาร์',en:'Sat',dth:'4 ก.ค.',den:'Jul 4'},
+    {k:'sun',th:'อาทิตย์',en:'Sun',dth:'5 ก.ค.',den:'Jul 5'}
+  ];
+  TODAY = 'tue';
+
+  UNIT = {
+    th:{g:'ก.',ml:'มล.',tbsp:'ช้อนโต๊ะ',pcs:'ลูก',bunch:'กำ',set:'ชุด',pack:'ถุง',tube:'หลอด',eggs:'ฟอง',bowl:'จาน',head:'หัว'},
+    en:{g:'g',ml:'ml',tbsp:'tbsp',pcs:'pcs',bunch:'bunch',set:'set',pack:'pack',tube:'tube',eggs:'eggs',bowl:'bowl',head:'pc'}
+  };
+
+  CATS = ['all','stir','curry','salad','quick'];
+
+  TINT = {
+    stir:{bg:'#FBEAD6',fg:'#B0682C'},
+    curry:{bg:'#E4EFDD',fg:'#3E7A4E'},
+    salad:{bg:'#F6ECCF',fg:'#A8862A'},
+    quick:{bg:'#EDE6F0',fg:'#7A6594'}
+  };
+
+  GICON = {
+    meat:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 8.5 19 5a3 3 0 0 0-4-4l-3.5 3.5"/><path d="M11.5 4.5 4 12a5 5 0 0 0 7 7l7.5-7.5"/><circle cx="9" cy="15" r="1"/></svg>',
+    veg:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-3.5 3-6 7-6"/><path d="M11 7c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M11 7v13"/></svg>',
+    egg:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3.3 0 6 4.5 6 9a6 6 0 0 1-12 0c0-4.5 2.7-9 6-9Z"/></svg>',
+    pantry:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M8 8V5a4 4 0 0 1 8 0v3"/></svg>'
+  };
+
+  DICT = {
+    th:{
+      brand:'ครัวสัปดาห์',
+      tagline:'วางเมนู 7 วัน รวมของซื้อครั้งเดียวจบ',
+      desktop_note:'ออกแบบสำหรับมือถือ เปิดบนเว็บได้ทันที และเชื่อม LINE เพื่อรับเตือนได้ภายหลัง',
+      nav_home:'หน้าหลัก',nav_menu:'ปฏิทินเมนู',nav_shop:'ลิสต์ซื้อ',
+      week_label:'เมนูสัปดาห์นี้',range:'29 มิ.ย. – 5 ก.ค. 2569',
+      progress_label:'วางเมนูแล้ว',meals_unit:'มื้อ',
+      budget_label:'งบประมาณรวมโดยประมาณ',
+      today_label:'วันนี้กินอะไรดี',today_none:'ยังไม่ได้วางเมนูของวันนี้',today_plan_btn:'วางเมนูวันนี้',
+      cta_plan:'วางเมนูทั้งสัปดาห์',cta_shop:'ลิสต์ซื้อ',
+      line_title:'รับเตือนเมนูผ่าน LINE',
+      line_desc:'เชื่อม LINE เพื่อรับสรุปเมนูและลิสต์ซื้อทุกเช้า ไม่บังคับ ใช้บนเว็บได้เลย',
+      line_btn:'เชื่อมต่อ LINE',line_connecting:'กำลังเชื่อมต่อ',line_done:'เชื่อม LINE แล้ว',
+      menu_title:'ปฏิทินเมนูสัปดาห์',menu_sub:'แตะที่ช่องเพื่อเลือกหรือเปลี่ยนเมนู',
+      meal_lunch:'กลางวัน',meal_dinner:'มื้อเย็น',
+      slot_empty:'เลือกเมนู',btn_random:'สุ่มเมนูให้ครบ',btn_clear:'ล้างสัปดาห์',today_tag:'วันนี้',
+      select_title:'เลือกเมนู',select_for:'สำหรับ',search_ph:'ค้นหาเมนู เช่น กะเพรา ต้มยำ',
+      cat_all:'ทั้งหมด',cat_stir:'ผัด',cat_curry:'แกง-ต้ม',cat_salad:'ยำ-ส้มตำ',cat_quick:'จานด่วน',
+      used_tag:'อยู่ในสัปดาห์แล้ว',min_unit:'นาที',pick_btn:'เลือก',
+      repeat_warn:'มีเมนูที่อยู่ในสัปดาห์นี้แล้ว เลือกซ้ำได้ถ้าต้องการกินอีก',
+      shop_title:'ลิสต์ซื้อรวม',shop_sub:'รวมวัตถุดิบจากทุกเมนูในสัปดาห์ให้อัตโนมัติ',
+      shop_total:'ยอดรวมโดยประมาณ',export_btn:'ส่งออกลิสต์ซื้อ',
+      empty_title:'ยังไม่มีลิสต์ซื้อ',empty_desc:'วางเมนูในสัปดาห์ก่อน แล้วเราจะรวมวัตถุดิบทั้งหมดให้คุณอัตโนมัติ',empty_cta:'เริ่มวางเมนู',
+      err_title:'เชื่อมต่อ LINE ไม่สำเร็จ',err_desc:'การเชื่อมต่อหมดเวลา อาจเป็นที่สัญญาณเน็ต ลองอีกครั้ง หรือใช้งานบนเว็บต่อได้เลย',
+      err_retry:'ลองอีกครั้ง',err_back:'กลับหน้าหลัก',err_code:'รหัสข้อผิดพลาด LINE-408',
+      updated:'อัปเดต 30 มิ.ย. 2569 · 14:20',
+      t_added:'เพิ่มเมนูลงสัปดาห์แล้ว',t_removed:'นำเมนูออกจากสัปดาห์แล้ว',t_random:'สุ่มเมนูให้ครบสัปดาห์แล้ว',t_cleared:'ล้างเมนูทั้งสัปดาห์แล้ว',t_lineok:'เชื่อม LINE สำเร็จ จะส่งสรุปทุกเช้า',t_export:'ส่งออกลิสต์ซื้อเรียบร้อยแล้ว'
+    },
+    en:{
+      brand:'WeekKitchen',
+      tagline:'Plan 7 days of meals, shop once.',
+      desktop_note:'Built mobile-first, runs on the web instantly, and connects to LINE for reminders later.',
+      nav_home:'Home',nav_menu:'Menu',nav_shop:'Shopping',
+      week_label:'This week',range:'Jun 29 – Jul 5, 2026',
+      progress_label:'Meals planned',meals_unit:'meals',
+      budget_label:'Estimated total',
+      today_label:'What to cook today',today_none:'No meals planned for today yet',today_plan_btn:'Plan today',
+      cta_plan:'Plan the week',cta_shop:'Shopping',
+      line_title:'Menu reminders on LINE',
+      line_desc:'Connect LINE to get your menu and shopping list every morning. Optional — the web works fine.',
+      line_btn:'Connect LINE',line_connecting:'Connecting',line_done:'LINE connected',
+      menu_title:'Weekly menu calendar',menu_sub:'Tap a slot to pick or change a dish',
+      meal_lunch:'Lunch',meal_dinner:'Dinner',
+      slot_empty:'Pick a dish',btn_random:'Fill randomly',btn_clear:'Clear week',today_tag:'Today',
+      select_title:'Pick a dish',select_for:'for',search_ph:'Search dishes, e.g. basil, tom yum',
+      cat_all:'All',cat_stir:'Stir-fry',cat_curry:'Curry & soup',cat_salad:'Salad',cat_quick:'Quick',
+      used_tag:'Already this week',min_unit:'min',pick_btn:'Pick',
+      repeat_warn:'Some dishes are already in this week. Pick again if you want a repeat.',
+      shop_title:'Shopping list',shop_sub:'All ingredients from your week, combined automatically',
+      shop_total:'Estimated total',export_btn:'Export shopping list',
+      empty_title:'No shopping list yet',empty_desc:'Plan your week first and we will combine every ingredient for you automatically.',empty_cta:'Start planning',
+      err_title:'Could not connect LINE',err_desc:'The connection timed out — likely your network. Try again, or keep using the web version.',
+      err_retry:'Try again',err_back:'Back to home',err_code:'Error code LINE-408',
+      updated:'Updated Jun 30, 2026 · 14:20',
+      t_added:'Dish added to your week',t_removed:'Dish removed from your week',t_random:'Filled the week with dishes',t_cleared:'Cleared the whole week',t_lineok:'LINE connected — daily summary on',t_export:'Shopping list exported'
+    }
+  };
+
+  SEED(){ return {'mon-lunch':1,'mon-dinner':2,'tue-lunch':5,'tue-dinner':3,'wed-lunch':4,'wed-dinner':6,'thu-dinner':11,'fri-lunch':1,'fri-dinner':10,'sat-dinner':9}; }
+  componentDidMount(){
+    const iso=this.props.isolated;
+    const scr=this.props.initialScreen;
+    if(iso){
+      const plan=this.props.demoEmpty?{}:this.SEED();
+      const st={lang:this.props.lang||'th',plan,checked:{}};
+      if(scr){ st.screen=scr; if(scr==='select') st.selecting={day:'wed',meal:'dinner'}; }
+      this.setState(st); return;
+    }
+    let saved=null;
+    try{ saved=JSON.parse(localStorage.getItem('wk_state')||'null'); }catch(e){}
+    const base = (saved && saved.plan) ? {lang:saved.lang||'th',plan:saved.plan,checked:saved.checked||{}} : null;
+    if(base){ if(scr)base.screen=scr; this.setState(base); }
+    else {
+      const seed=this.SEED();
+      const st={plan:seed}; if(scr)st.screen=scr;
+      this.setState(st); this._persist({plan:seed,checked:{},lang:'th'});
+    }
+  }
+  _persist(o){ if(this.props.isolated)return; const s={lang:this.state.lang,plan:this.state.plan||{},checked:this.state.checked,...o}; try{localStorage.setItem('wk_state',JSON.stringify({lang:s.lang,plan:s.plan,checked:s.checked}));}catch(e){} }
+  _toast(m){ this.setState({toast:m}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:''}),2000); }
+
+  mealsList(){ return (this.props.planMode??'both')==='dinner'?['dinner']:['lunch','dinner']; }
+  factor(){ return (this.props.householdSize??4)/4; }
+  dishById(id){ return this.DISHES.find(x=>x.id===id); }
+  dishCost(d){ return d.ing.reduce((s,i)=>s+i[3],0); }
+  money(n){ return '฿'+Math.round(n).toLocaleString('en-US'); }
+
+  plannedEntries(){
+    const out=[]; const plan=this.state.plan||{}; const meals=this.mealsList();
+    this.DAYS.forEach(day=>meals.forEach(m=>{ const id=plan[day.k+'-'+m]; if(id) out.push({day,meal:m,id}); }));
+    return out;
+  }
+
+  setLang(l){ this.setState({lang:l}); this._persist({lang:l}); }
+  go(s){ this.setState({screen:s}); }
+  openSelect(day,meal){ this.setState({selecting:{day,meal},screen:'select',search:'',cat:'all'}); }
+  assignDish(id){ const sel=this.state.selecting; if(!sel)return; const plan={...(this.state.plan||{}),[sel.day+'-'+sel.meal]:id}; this.setState({plan,screen:'menu',selecting:null}); this._persist({plan}); this._toast(this.DICT[this.state.lang].t_added); }
+  clearSlot(key){ const plan={...(this.state.plan||{})}; delete plan[key]; this.setState({plan}); this._persist({plan}); this._toast(this.DICT[this.state.lang].t_removed); }
+  randomFill(){ const plan={...(this.state.plan||{})}; const meals=this.mealsList(); const used=new Set(Object.values(plan)); const pool=this.DISHES.map(d=>d.id);
+    this.DAYS.forEach(day=>meals.forEach(m=>{ const key=day.k+'-'+m; if(plan[key])return; let avail=pool.filter(id=>!used.has(id)); if(!avail.length){used.clear(); avail=pool.slice();} const pick=avail[Math.floor(Math.random()*avail.length)]; plan[key]=pick; used.add(pick); }));
+    this.setState({plan}); this._persist({plan}); this._toast(this.DICT[this.state.lang].t_random);
+  }
+  clearWeek(){ this.setState({plan:{},checked:{}}); this._persist({plan:{},checked:{}}); this._toast(this.DICT[this.state.lang].t_cleared); }
+  toggleCheck(k){ const checked={...this.state.checked}; if(checked[k])delete checked[k]; else checked[k]=true; this.setState({checked}); this._persist({checked}); }
+  exportList(){ this._toast(this.DICT[this.state.lang].t_export); }
+  lineConnect(){ if(this.state.lineStatus==='connecting')return; this.setState({lineStatus:'connecting'}); setTimeout(()=>this.setState({screen:'error',lineStatus:'error'}),950); }
+  retryLine(){ if(this.state.lineStatus==='connecting')return; this.setState({lineStatus:'connecting'}); setTimeout(()=>{ this.setState({screen:'home',lineStatus:'done'}); this._toast(this.DICT[this.state.lang].t_lineok); },1050); }
+  setSearch(e){ this.setState({search:e.target.value}); }
+
+  H(s){ return {__html:s}; }
+  renderVals(){
+    const lang=this.state.lang, d=this.DICT[lang], screen=this.state.screen;
+    const H=(s)=>({__html:s});
+    const meals=this.mealsList(), f=this.factor(), plan=this.state.plan||{};
+    const P='#A63E1E', MUT='#9A9078';
+    const entries=this.plannedEntries();
+    const plannedCount=entries.length, totalSlots=this.DAYS.length*meals.length;
+    const budget=entries.reduce((s,e)=>s+this.dishCost(this.dishById(e.id))*f,0);
+    // repeat detection
+    const counts={}; entries.forEach(e=>counts[e.id]=(counts[e.id]||0)+1);
+    const repeatIds=Object.keys(counts).filter(k=>counts[k]>1);
+    const repeatCount=repeatIds.length;
+
+    const dishName=(id)=>{ const x=this.dishById(id); return lang==='th'?x.th:x.en; };
+    const catLabel=(c)=>d['cat_'+c];
+
+    // days for calendar
+    const days=this.DAYS.map(day=>{
+      const slots=meals.map(m=>{
+        const key=day.k+'-'+m; const id=plan[key]; const has=!!id;
+        return {
+          key, mealLabel:d['meal_'+m], has, empty:!has,
+          dishName:has?dishName(id):'', cost:has?this.money(this.dishCost(this.dishById(id))*f):'',
+          repeat:has&&counts[id]>1,
+          tagBg:m==='lunch'?'#FBEFD9':'#F6E1D5', tagColor:m==='lunch'?'#C08A2A':'#C85333',
+          open:()=>this.openSelect(day.k,m), clear:(ev)=>{ if(ev&&ev.stopPropagation)ev.stopPropagation(); this.clearSlot(key); }
+        };
+      });
+      const isToday=day.k===this.TODAY;
+      return { label:lang==='th'?day.th:day.en, date:lang==='th'?day.dth:day.den, isToday, border:isToday?'#1F8A6D':'#EFE3CD', slots };
+    });
+
+    // today
+    const todayDay=this.DAYS.find(x=>x.k===this.TODAY);
+    const todayMeals=meals.map(m=>{ const id=plan[this.TODAY+'-'+m]; return id?{label:d['meal_'+m],name:dishName(id),cost:this.money(this.dishCost(this.dishById(id))*f)}:null; }).filter(Boolean);
+    const todayHasAny=todayMeals.length>0;
+
+    // select
+    const sel=this.state.selecting;
+    const usedSet=new Set(Object.values(plan));
+    const q=(this.state.search||'').trim().toLowerCase();
+    const selectList=this.DISHES.filter(x=>{
+      if(this.state.cat!=='all'&&x.cat!==this.state.cat)return false;
+      if(q){ const hay=(x.th+' '+x.en).toLowerCase(); if(!hay.includes(q))return false; }
+      return true;
+    }).map(x=>({
+      name:lang==='th'?x.th:x.en, catLabel:catLabel(x.cat), timeLabel:x.time+' '+d.min_unit,
+      cost:this.money(this.dishCost(x)*f), used:usedSet.has(x.id),
+      tintBg:this.TINT[x.cat].bg, tintFg:this.TINT[x.cat].fg, assign:()=>this.assignDish(x.id)
+    }));
+    let slotLabel='';
+    if(sel){ const dd=this.DAYS.find(x=>x.k===sel.day); slotLabel=d['meal_'+sel.meal]+' · '+(lang==='th'?dd.th+' '+dd.dth:dd.en+' '+dd.den); }
+    const anyRepeatRisk=usedSet.size>0;
+    const selectCountLabel=lang==='th'?('พบ '+selectList.length+' เมนู'):(selectList.length+' dishes');
+
+    const cats=this.CATS.map(c=>{ const active=this.state.cat===c; return {
+      label:catLabel(c), onClick:()=>this.setState({cat:c}),
+      bg:active?'#A63E1E':'#FFFFFF', color:active?'#fff':'#6B6048', border:active?'#A63E1E':'#E4D6BB'
+    };});
+
+    // shopping aggregation
+    const agg={};
+    entries.forEach(e=>{ const dish=this.dishById(e.id); dish.ing.forEach(i=>{ const[k,qty,unit,price]=i; if(!agg[k])agg[k]={k,qty:0,price:0,unit,cat:this.NAMES[k].cat,dishes:new Set()}; agg[k].qty+=qty; agg[k].price+=price; agg[k].dishes.add(dishName(e.id)); }); });
+    const order=['meat','veg','egg','pantry'];
+    const grpLabel={meat:lang==='th'?'เนื้อสัตว์และอาหารทะเล':'Meat & seafood',veg:lang==='th'?'ผักและสมุนไพร':'Vegetables & herbs',egg:lang==='th'?'ไข่และเต้าหู้':'Eggs & tofu',pantry:lang==='th'?'เครื่องปรุงและของแห้ง':'Pantry & dry goods'};
+    let totalItems=0, checkedCount=0, shopTotal=0;
+    const shoppingGroups=order.map(cat=>{
+      const items=Object.values(agg).filter(a=>a.cat===cat).sort((a,b)=>b.price-a.price).map(a=>{
+        const checked=!!this.state.checked[a.k]; totalItems++; if(checked)checkedCount++;
+        const qScaled=a.qty*f; const pScaled=a.price*f; shopTotal+=pScaled;
+        const qDisp=(a.unit==='g'||a.unit==='ml')?Math.round(qScaled):Math.round(qScaled*10)/10;
+        const usedInLabel=lang==='th'?('ใช้ใน '+a.dishes.size+' เมนู'):('Used in '+a.dishes.size+' dishes');
+        return { name:this.NAMES[a.k][lang==='th'?'th':'en'], qtyLabel:qDisp+' '+this.UNIT[lang][a.unit], price:this.money(pScaled),
+          usedInLabel, checked, toggle:()=>this.toggleCheck(a.k),
+          boxBg:checked?'#C85333':'#fff', boxBorder:checked?'#C85333':'#D8CBAE',
+          nameColor:checked?'#B6AE98':'#2C2A24', deco:checked?'line-through':'none', sep:'#F2EAD9' };
+      });
+      const countLabel=lang==='th'?(items.length+' รายการ'):(items.length+' items');
+      return { label:grpLabel[cat], icon:H(this.GICON[cat]), items, countLabel, _n:items.length };
+    }).filter(g=>g._n>0);
+
+    const shopHas=plannedCount>0, shopEmpty=plannedCount===0;
+    const shopItemsLabel=lang==='th'?(totalItems+' รายการ'):(totalItems+' items');
+    const shopFromLabel=lang==='th'?('จาก '+plannedCount+' เมนู'):('from '+plannedCount+' dishes');
+    const shopCheckedLabel=lang==='th'?('หยิบแล้ว '+checkedCount+' / '+totalItems+' รายการ'):('Picked '+checkedCount+' of '+totalItems);
+
+    const lineBusy=this.state.lineStatus==='connecting';
+    const lineBtnLabel=lineBusy?d.line_connecting:(this.state.lineStatus==='done'?d.line_done:d.line_btn);
+
+    const navc=(s)=>screen===s?'#fff':'#8A7F6B';
+    const navBg=(s)=>screen===s?'#C85333':'#FFFEFB';
+    const navBd=(s)=>screen===s?'#C85333':'#E4D6BB';
+    const repeatGood=repeatCount===0;
+
+    return {
+      d, lang, weekId:'WK-2026-W27',
+      frameOnly:!!this.props.frameOnly,
+      rootMod:this.props.frameOnly?'frame':'',
+      asideDisplay:this.props.frameOnly?'none':'flex',
+      setTh:()=>this.setLang('th'), setEn:()=>this.setLang('en'),
+      thBg:lang==='th'?'#fff':'transparent', thColor:lang==='th'?'#A63E1E':'#9A9078',
+      enBg:lang==='en'?'#fff':'transparent', enColor:lang==='en'?'#A63E1E':'#9A9078',
+      isHome:screen==='home', isMenu:screen==='menu', isSelect:screen==='select', isShop:screen==='shopping', isError:screen==='error',
+      goHome:()=>this.go('home'), goMenu:()=>this.go('menu'), goShop:()=>this.go('shopping'),
+      navHomeColor:navc('home'), navMenuColor:navc('menu'), navShopColor:navc('shopping'),
+      navHomeBg:navBg('home'), navMenuBg:navBg('menu'), navShopBg:navBg('shopping'),
+      navHomeBd:navBd('home'), navMenuBd:navBd('menu'), navShopBd:navBd('shopping'),
+      plannedCount, totalSlots, weekPct:Math.round(plannedCount/totalSlots*100), budgetLabel:this.money(budget),
+      repeatText: repeatGood?d['no_repeat_'+'']||(lang==='th'?'ไม่มีเมนูซ้ำในสัปดาห์นี้':'No repeated dishes this week'):(lang==='th'?('มีเมนูซ้ำ '+repeatCount+' รายการ แตะเพื่อเปลี่ยนได้'):(repeatCount+' repeated dish'+(repeatCount>1?'es':'')+' — tap to change')),
+      repeatBg:repeatGood?'#F6E1D5':'#FBF1DD', repeatColor:repeatGood?'#A63E1E':'#9A6B2E',
+      repeatIcon:H(repeatGood?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>'),
+      icRepeat:H('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>'),
+      icSun:H('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'),
+      icChat:H('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.3L3 21l1.3-3.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>'),
+      icSearch:H('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'),
+      todayDateLabel: lang==='th'?(todayDay.th+' '+todayDay.dth):(todayDay.en+' '+todayDay.den),
+      todayMeals, todayHasAny, todayEmpty:!todayHasAny,
+      lineConnect:()=>this.lineConnect(), retryLine:()=>this.retryLine(), lineBusy, lineBtnLabel,
+      days, randomFill:()=>this.randomFill(), clearWeek:()=>this.clearWeek(),
+      selectList, slotLabel, cats, anyRepeatRisk, selectCountLabel, search:this.state.search, setSearch:(e)=>this.setSearch(e),
+      shoppingGroups, shopHas, shopEmpty, shopTotalLabel:this.money(shopTotal), shopItemsLabel, shopFromLabel, shopCheckedLabel,
+      shopPct:totalItems?Math.round(checkedCount/totalItems*100):0, exportList:()=>this.exportList(),
+      toast:this.state.toast,
+      features:[
+        {icon:H('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>'),title:lang==='th'?'วางเมนูทั้งสัปดาห์':'Plan the whole week',desc:lang==='th'?'จัดมื้อกลางวันและมื้อเย็น 7 วันในที่เดียว':'Lunch and dinner for 7 days in one place'},
+        {icon:H('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L20.5 11"/></svg>'),title:lang==='th'?'รวมลิสต์ซื้ออัตโนมัติ':'Auto shopping list',desc:lang==='th'?'รวมวัตถุดิบทุกเมนู ซื้อครั้งเดียวจบ':'Combines every ingredient — one trip'},
+        {icon:H('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>'),title:lang==='th'?'เตือนเมนูซ้ำ + งบ':'Repeat & budget alerts',desc:lang==='th'?'รู้ทันทีว่าเมนูซ้ำและงบรวมเท่าไร':'See repeats and the total budget at a glance'}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

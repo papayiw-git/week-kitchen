@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#E1CFB0;font-family:'Nunito','Sarabun',sans-serif;-webkit-font-smoothing:antialiased}
+</style>
+</helmet>
+<div style="padding:52px 56px 70px;background:radial-gradient(circle at 20% 0%,#EEDFC6 0%,#E1CFB0 60%,#D8C4A2 100%)">
+
+  <div style="display:flex;align-items:center;gap:15px;margin-bottom:8px">
+    <div style="width:52px;height:52px;border-radius:15px;background:#3E9D5C;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -10px rgba(62,157,92,.8)">
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M5 2v20"/><path d="M17 2v20"/><path d="M17 12c2.2 0 4-1.8 4-4 0-3-1.8-6-4-6"/></svg>
+    </div>
+    <div>
+      <div style="font:800 27px/1.2 Nunito;color:#234E33">WeekKitchen — ภาพรวมทุกหน้าจอ</div>
+      <div style="font-size:14px;color:#7C7560;line-height:1.7;margin-top:4px">Frame Overview · แยกทั้ง 6 หน้าจอออกจากกัน เห็นทุกหน้าในมุมมองเดียว — ทุกเฟรมกดใช้งานได้จริง</div>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px;margin:20px 0 30px">
+    <span style="font:700 11px Nunito;background:#234E33;color:#fff;padding:5px 11px;border-radius:8px;letter-spacing:.03em">WK-2026-W27</span>
+    <span style="font-size:12.5px;color:#8A8470;line-height:1.7">Single-flow ฉบับเต็มอยู่ที่ไฟล์ WeekKitchen.dc.html · เฟรมด้านล่างเป็นสถานะตั้งต้นของแต่ละหน้า</span>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:34px 30px">
+
+    <div style="width:250px">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:13px">
+        <span style="font:800 13px Nunito;color:#fff;background:#DB7A3B;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center">1</span>
+        <div><div style="font-weight:800;font-size:15px;color:#2C2A24;line-height:1.4">หน้าหลัก</div><div style="font-size:11.5px;color:#8A8470;font-family:Nunito;font-weight:600">Home</div></div>
+      </div>
+      <div style="width:250px;filter:drop-shadow(0 18px 34px rgba(70,46,16,.38))"><div style="zoom:.641"><dc-import name="WeekKitchen" frame-only="{{ true }}" isolated="{{ true }}" initial-screen="home" lang="th" hint-size="390px,812px"></dc-import></div></div>
+      <div style="font-size:11.5px;color:#7C7560;line-height:1.85;margin-top:11px">สรุปสัปดาห์ · งบรวม · เมนูวันนี้ · เตือนเมนูซ้ำ · การ์ดเชื่อม LINE</div>
+    </div>
+
+    <div style="width:250px">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:13px">
+        <span style="font:800 13px Nunito;color:#fff;background:#DB7A3B;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center">2</span>
+        <div><div style="font-weight:800;font-size:15px;color:#2C2A24;line-height:1.4">ปฏิทินเมนู</div><div style="font-size:11.5px;color:#8A8470;font-family:Nunito;font-weight:600">Menu calendar</div></div>
+      </div>
+      <div style="width:250px;filter:drop-shadow(0 18px 34px rgba(70,46,16,.38))"><div style="zoom:.641"><dc-import name="WeekKitchen" frame-only="{{ true }}" isolated="{{ true }}" initial-screen="menu" lang="th" hint-size="390px,812px"></dc-import></div></div>
+      <div style="font-size:11.5px;color:#7C7560;line-height:1.85;margin-top:11px">7 วัน × กลางวัน/มื้อเย็น · สุ่มเมนูให้ครบ · ล้างสัปดาห์ · ไฮไลต์วันนี้</div>
+    </div>
+
+    <div style="width:250px">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:13px">
+        <span style="font:800 13px Nunito;color:#fff;background:#DB7A3B;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center">3</span>
+        <div><div style="font-weight:800;font-size:15px;color:#2C2A24;line-height:1.4">เลือกเมนู</div><div style="font-size:11.5px;color:#8A8470;font-family:Nunito;font-weight:600">Select dish</div></div>
+      </div>
+      <div style="width:250px;filter:drop-shadow(0 18px 34px rgba(70,46,16,.38))"><div style="zoom:.641"><dc-import name="WeekKitchen" frame-only="{{ true }}" isolated="{{ true }}" initial-screen="select" lang="th" hint-size="390px,812px"></dc-import></div></div>
+      <div style="font-size:11.5px;color:#7C7560;line-height:1.85;margin-top:11px">ค้นหา · กรองตามหมวด · เตือนเมนูที่มีในสัปดาห์แล้ว · เวลาทำ + ราคา</div>
+    </div>
+
+    <div style="width:250px">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:13px">
+        <span style="font:800 13px Nunito;color:#fff;background:#DB7A3B;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center">4</span>
+        <div><div style="font-weight:800;font-size:15px;color:#2C2A24;line-height:1.4">ลิสต์ซื้อรวม</div><div style="font-size:11.5px;color:#8A8470;font-family:Nunito;font-weight:600">Shopping list</div></div>
+      </div>
+      <div style="width:250px;filter:drop-shadow(0 18px 34px rgba(70,46,16,.38))"><div style="zoom:.641"><dc-import name="WeekKitchen" frame-only="{{ true }}" isolated="{{ true }}" initial-screen="shopping" lang="th" hint-size="390px,812px"></dc-import></div></div>
+      <div style="font-size:11.5px;color:#7C7560;line-height:1.85;margin-top:11px">รวมวัตถุดิบทุกเมนูอัตโนมัติ · แยกหมวด · ติ๊กหยิบของ · ยอดรวม + ส่งออก</div>
+    </div>
+
+    <div style="width:250px">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:13px">
+        <span style="font:800 13px Nunito;color:#fff;background:#B6AE98;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center">5</span>
+        <div><div style="font-weight:800;font-size:15px;color:#2C2A24;line-height:1.4">สถานะว่าง</div><div style="font-size:11.5px;color:#8A8470;font-family:Nunito;font-weight:600">Empty state</div></div>
+      </div>
+      <div style="width:250px;filter:drop-shadow(0 18px 34px rgba(70,46,16,.38))"><div style="zoom:.641"><dc-import name="WeekKitchen" frame-only="{{ true }}" isolated="{{ true }}" demo-empty="{{ true }}" initial-screen="shopping" lang="th" hint-size="390px,812px"></dc-import></div></div>
+      <div style="font-size:11.5px;color:#7C7560;line-height:1.85;margin-top:11px">ยังไม่มีเมนู → ยังไม่มีลิสต์ซื้อ · มี CTA พาไปเริ่มวางเมนูทันที</div>
+    </div>
+
+    <div style="width:250px">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:13px">
+        <span style="font:800 13px Nunito;color:#fff;background:#D9692F;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center">6</span>
+        <div><div style="font-weight:800;font-size:15px;color:#2C2A24;line-height:1.4">ข้อผิดพลาด</div><div style="font-size:11.5px;color:#8A8470;font-family:Nunito;font-weight:600">Error / 404</div></div>
+      </div>
+      <div style="width:250px;filter:drop-shadow(0 18px 34px rgba(70,46,16,.38))"><div style="zoom:.641"><dc-import name="WeekKitchen" frame-only="{{ true }}" isolated="{{ true }}" initial-screen="error" lang="th" hint-size="390px,812px"></dc-import></div></div>
+      <div style="font-size:11.5px;color:#7C7560;line-height:1.85;margin-top:11px">เชื่อม LINE ไม่สำเร็จ (LINE-408) · ปุ่มลองใหม่ + กลับหน้าหลัก</div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
