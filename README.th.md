@@ -26,11 +26,11 @@ WeekKitchen คือ Prototype เว็บแอป mobile-first สำหร�
 
 ## Screenshots
 
-![WeekKitchen design overview](screenshots/week-kitchen-design-overview.png)
+![WeekKitchen design overview](screenshots/week-kitchen-design-overview-th.png)
 
 | Home | Shopping list | Directions |
 | --- | --- | --- |
-| ![WeekKitchen home](screenshots/week-kitchen-home.png) | ![WeekKitchen shopping list](screenshots/week-kitchen-shopping.png) | ![WeekKitchen design directions](screenshots/week-kitchen-design-directions.png) |
+| ![WeekKitchen home](screenshots/week-kitchen-home-th.png) | ![WeekKitchen shopping list](screenshots/week-kitchen-shopping-th.png) | ![WeekKitchen design directions](screenshots/week-kitchen-design-directions-th.png) |
 
 ## ไฟล์ในโปรเจกต์
 
